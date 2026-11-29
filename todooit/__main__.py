@@ -1,4 +1,5 @@
 import os
+from importlib.metadata import version as _package_version
 from pathlib import Path
 from typing import Optional
 
@@ -6,7 +7,8 @@ import click
 
 from todooit.paths import DEV_HOME, HOME_ENV_VAR, config_file
 
-VERSION = "1.0.0"
+# pyproject.toml is the one place the version is written
+VERSION = _package_version("todooit")
 
 
 def run_todooit(config: Optional[str] = None, db_path: Optional[str] = None):

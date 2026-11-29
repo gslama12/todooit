@@ -1,7 +1,8 @@
 # todooit
 
 [![Docs](https://img.shields.io/badge/docs-todooit-7AA2F7?style=flat-square&logo=readthedocs&logoColor=white)](https://gslama12.github.io/todooit/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-9ECE6A?style=flat-square)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/todooit?style=flat-square&color=BB9AF7)](https://pypi.org/project/todooit/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-9ECE6A?style=flat-square)](https://github.com/gslama12/todooit/blob/main/LICENSE)
 
 A keyboard-driven todo app for the terminal: todos in a tree of projects, vim-like
 keys, markdown notes with vim editing, natural-language dates and search. Started as a fork of
@@ -9,7 +10,7 @@ keys, markdown notes with vim editing, natural-language dates and search. Starte
 it was missing.
 
 <p align="center">
-  <img src="site/docs/public/demo.gif" alt="todooit" width="900">
+  <img src="https://raw.githubusercontent.com/gslama12/todooit/main/site/docs/public/demo.gif" alt="todooit" width="900">
 </p>
 
 ## Features
@@ -37,11 +38,12 @@ Needs Python 3.9+ on macOS, Linux or WSL, and a
 [Nerd Font](https://www.nerdfonts.com/font-downloads) in your terminal. Tested on [WezTerm](https://wezterm.org/).
 
 ```bash
-uv tool install todooit
-todooit  # run from anywhere
+uv tool install todooit     # or: pipx install todooit
+todooit                     # run from anywhere
 ```
 
-Also check out the [installation guide](https://gslama12.github.io/todooit/guide/installation).
+Update with `uv tool upgrade todooit` (or `pipx upgrade todooit`). Also check
+out the [installation guide](https://gslama12.github.io/todooit/guide/installation).
 
 ## Keyboard layout
 
@@ -52,16 +54,17 @@ The default keys are set up for a **QWERTZ** keyboard, with `j` `k` `l` `ö` as 
 | `j` / `ö` | To the projects / tasks pane |
 | `k` / `l` | Up / down |
 
-The [`config/`](config/) folder has two drop-in configs that switch everything to
+The [`config/`](https://github.com/gslama12/todooit/tree/main/config) folder has two drop-in configs that switch everything to
 **standard vim keys** instead — `qwertz_vim.py` and `qwerty_vim.py`: `h` `j` `k` `l`
 in the panes, and vim's own `0` `^` `$` `-` `+` `;` `,` `/` inside notes.
 
 ```bash
 mkdir -p "$(dirname "$(todooit config-loc)")"
-cp config/qwerty_vim.py "$(todooit config-loc)"
+curl -fLo "$(todooit config-loc)" \
+  https://raw.githubusercontent.com/gslama12/todooit/main/config/qwerty_vim.py
 ```
 
-or try it out first with `todooit -c config/qwerty_vim.py`. See
+or download it anywhere and try it out first with `todooit -c qwerty_vim.py`. See
 [Vim layouts](https://gslama12.github.io/todooit/guide/keybindings#vim-layouts).
 
 
@@ -82,10 +85,16 @@ Todos live in `~/.local/share/todooit/todooit.db`, with generated CSS cached in
 
 ### Coming from dooit
 
+The migration script isn't part of the installed package. Download it and run
+it against todooit with [uv](https://docs.astral.sh/uv/):
+
 ```bash
-uv run python migration/db_migration.py            # reads ~/.local/share/dooit/dooit.db
-uv run python migration/db_migration.py --dry-run  # what would move, nothing written
+curl -fLO https://raw.githubusercontent.com/gslama12/todooit/main/migration/db_migration.py
+uv run --with todooit db_migration.py --dry-run  # what would move, nothing written
+uv run --with todooit db_migration.py            # reads ~/.local/share/dooit/dooit.db
 ```
+
+From a checkout of the repo, `uv run python migration/db_migration.py` does the same.
 
 This copies a dooit v3 database (v3.0 to v3.3.4) into todooit's. The dooit file
 is opened read-only, and an existing todooit database is only replaced with

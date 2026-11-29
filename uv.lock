@@ -2762,8 +2762,8 @@ requires-dist = [
     { name = "platformdirs", specifier = ">=4.4.0" },
     { name = "pyperclip", specifier = ">=1.10.0" },
     { name = "python-dateutil", specifier = ">=2.9.0.post0" },
-    { name = "sqlalchemy", specifier = ">=2.0.43" },
-    { name = "textual", specifier = ">=6.1.0" },
+    { name = "sqlalchemy", specifier = ">=2.0.43,<3" },
+    { name = "textual", specifier = ">=6.1.0,<9" },
     { name = "typing-extensions", specifier = ">=4.5.0" },
 ]
 

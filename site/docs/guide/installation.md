@@ -2,13 +2,23 @@
 
 todooit needs Python 3.9 or newer and runs on macOS, Linux and WSL.
 
-```bash
+::: code-group
+
+```bash [uv]
 uv tool install todooit
 todooit
 ```
 
-That puts `todooit` on your `PATH` in an environment of its own. To work on
-todooit itself, install it [from source](#from-source) instead.
+```bash [pipx]
+pipx install todooit
+todooit
+```
+
+:::
+
+Either puts `todooit` on your `PATH` in an environment of its own. todooit is
+published on [PyPI](https://pypi.org/project/todooit/). To work on todooit
+itself, install it [from source](#from-source) instead.
 
 ::: tip Terminal and font
 todooit was only tested on [WezTerm](https://wezterm.org/). Other terminals may
@@ -116,6 +126,22 @@ The other terminal spellings of the Mac editing chords work as they are:
 `opt+left/right` (`ESC b` / `ESC f`), `opt+backspace`, `opt+delete` (`ESC d`),
 `shift+opt+left/right`, and `cmd+backspace` (`^U`, clears the line).
 
+## Updating
+
+::: code-group
+
+```bash [uv]
+uv tool upgrade todooit
+```
+
+```bash [pipx]
+pipx upgrade todooit
+```
+
+:::
+
+`todooit --version` shows the version you have.
+
 ## From source
 
 For development. Each of these installs the app editable, so editing the
@@ -151,8 +177,16 @@ todooit
 
 ## Coming from dooit
 
-`uv run python migration/db_migration.py` copies your dooit database into
-todooit. Your dooit database is left as it is. See
+A migration script copies your dooit database into todooit. It isn't part of
+the installed package, so download it and run it with
+[uv](https://docs.astral.sh/uv/):
+
+```bash
+curl -fLO https://raw.githubusercontent.com/gslama12/todooit/main/migration/db_migration.py
+uv run --with todooit db_migration.py
+```
+
+Your dooit database is left as it is. See
 [Migrating from dooit](/reference/data#migrating-from-dooit) for what carries
 over.
 

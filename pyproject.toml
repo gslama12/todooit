@@ -8,19 +8,36 @@ authors = [
 ]
 license = "MIT"
 readme = "README.md"
+keywords = ["todo", "tui", "terminal", "vim", "textual", "productivity"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Utilities",
+]
+# Upper bounds only on the majors that have broken apps before: users install
+# from PyPI without uv.lock, so an unbounded Textual or SQLAlchemy major would
+# reach them untested. Raise a bound after testing against the new major.
 dependencies = [
     "click>=8.1.8",
     "platformdirs>=4.4.0",
     "pyperclip>=1.10.0",
     "python-dateutil>=2.9.0.post0",
-    "sqlalchemy>=2.0.43",
-    "textual>=6.1.0",
+    "sqlalchemy>=2.0.43,<3",
+    "textual>=6.1.0,<9",
     "typing-extensions>=4.5.0",
 ]
 
 [project.urls]
 Homepage = "https://github.com/gslama12/todooit"
+Documentation = "https://gslama12.github.io/todooit/"
 Repository = "https://github.com/gslama12/todooit"
+Issues = "https://github.com/gslama12/todooit/issues"
 
 [project.scripts]
 todooit = "todooit.__main__:main"
@@ -47,6 +64,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["todooit"]
+
+# Without this the sdist ships the whole repo (docs site, tests, scripts)
+[tool.hatch.build.targets.sdist]
+include = ["/todooit", "/README.md", "/LICENSE"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

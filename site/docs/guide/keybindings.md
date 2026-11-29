@@ -129,12 +129,18 @@ and a description, both switch to vim's own keys:
 Everything else stays on its default key: `i` and `a` add a task or project in
 the panes, the same as `n`, with or without a vim layout.
 
+The files are in the repo's
+[`config/`](https://github.com/gslama12/todooit/tree/main/config) folder. To
+install one (swap in `qwertz_vim.py` for the QWERTZ variant):
+
 ```bash
 mkdir -p "$(dirname "$(todooit config-loc)")"
-cp config/qwerty_vim.py "$(todooit config-loc)"
+curl -fLo "$(todooit config-loc)" \
+  https://raw.githubusercontent.com/gslama12/todooit/main/config/qwerty_vim.py
 ```
 
-Or try one out first with `todooit -c config/qwerty_vim.py`.
+Or download one anywhere and try it out first with `todooit -c qwerty_vim.py`.
+From a checkout, `cp config/qwerty_vim.py "$(todooit config-loc)"` does the same.
 
 ## Changing them
 

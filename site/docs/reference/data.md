@@ -64,20 +64,26 @@ Rows written by another process while it is running (a script using
 ## Migrating from dooit
 
 `migration/db_migration.py` copies a [dooit](https://github.com/dooit-org/dooit)
-v3 database into a new todooit database. Run it from a checkout of the repo:
+v3 database into a new todooit database. It isn't part of the installed
+package: download it and run it against todooit with
+[uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv run python migration/db_migration.py                     # dooit's own ~/.local/share/dooit/dooit.db
-uv run python migration/db_migration.py path/to/dooit.db    # any other dooit database
-uv run python migration/db_migration.py --dry-run           # report only, write nothing
+curl -fLO https://raw.githubusercontent.com/gslama12/todooit/main/migration/db_migration.py
+uv run --with todooit db_migration.py                     # dooit's own ~/.local/share/dooit/dooit.db
+uv run --with todooit db_migration.py path/to/dooit.db    # any other dooit database
+uv run --with todooit db_migration.py --dry-run           # report only, write nothing
 ```
+
+From a checkout of the repo, `uv run python migration/db_migration.py` takes
+the same arguments.
 
 It writes the database todooit opens: `$TODOOIT_HOME/todooit.db` when
 `TODOOIT_HOME` is set, otherwise `~/.local/share/todooit/todooit.db`. To try a
 migration without touching your real todos, point it at a separate instance:
 
 ```bash
-TODOOIT_HOME=~/scratch/todooit uv run python migration/db_migration.py
+TODOOIT_HOME=~/scratch/todooit uv run --with todooit db_migration.py
 TODOOIT_HOME=~/scratch/todooit todooit
 ```
 
