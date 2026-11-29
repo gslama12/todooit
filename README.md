@@ -1,7 +1,7 @@
 # todooit
 
 [![Docs](https://img.shields.io/badge/docs-todooit-7AA2F7?style=flat-square&logo=readthedocs&logoColor=white)](https://gslama12.github.io/todooit/)
-[![PyPI](https://img.shields.io/pypi/v/todooit?style=flat-square&color=BB9AF7)](https://pypi.org/project/todooit/)
+[![PyPI](https://img.shields.io/pypi/v/todooit?style=flat-square&color=BB9AF7&label=pypi)](https://pypi.org/project/todooit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-9ECE6A?style=flat-square)](https://github.com/gslama12/todooit/blob/main/LICENSE)
 
 A keyboard-driven todo app for the terminal: todos in a tree of projects, vim-like
